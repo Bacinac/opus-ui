@@ -79,6 +79,8 @@
 	}
 </script>
 
+<svelte:head><title>{module}</title></svelte:head>
+
 <main>
 	<Card>
 		<form onsubmit={submit} novalidate>

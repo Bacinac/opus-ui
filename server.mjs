@@ -37,6 +37,9 @@ export const forwarded = (req, trusted) => {
 };
 
 const SECURITY_HEADERS = {
+  // sent on plain http too: a browser ignores it there, so a LAN address stays
+  // reachable, and only the tunnel's https names are remembered as https-only
+  "strict-transport-security": "max-age=31536000",
   "x-content-type-options": "nosniff",
   "referrer-policy": "same-origin",
   "content-security-policy": "frame-ancestors 'self'",

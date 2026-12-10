@@ -10,7 +10,7 @@
 
 	import { theme } from '../kit/theme.svelte';
 	import { i18n } from '../kit/i18n.svelte';
-	import Frame, { type AccountItem, type Section } from '../kit/Frame.svelte';
+	import Frame, { hereIn, type AccountItem, type Section } from '../kit/Frame.svelte';
 	import Toasts from '../kit/Toasts.svelte';
 	import Wordmark from './Wordmark.svelte';
 	import { version } from './version.svelte';
@@ -97,6 +97,13 @@
 
 	const help = $derived(helpFor(moduleKey(module)));
 
+	// each module opens in a window of its own, so the window, its tab and the
+	// browser's history tell them apart by the module first
+	const title = $derived.by(() => {
+		const here = hereIn([nav], pathname);
+		return here ? `${module} · ${here.label}` : module;
+	});
+
 	const ways = $derived(
 		modules.filter((m) => owner || m.label === module || !OWNER_ONLY.includes(m.key))
 	);
@@ -146,6 +153,8 @@
 		}
 	});
 </script>
+
+<svelte:head><title>{title}</title></svelte:head>
 
 {#if heading}
 	<Frame
