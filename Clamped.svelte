@@ -73,6 +73,7 @@
 	.more {
 		align-self: start;
 		margin-top: 0.1rem;
+		min-height: var(--tap);
 		padding: 0;
 		border: 0;
 		background: none;

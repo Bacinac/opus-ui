@@ -56,6 +56,8 @@
 		about = true,
 		download,
 		actions,
+		still = false,
+		video = $bindable(null),
 		// Taking a face off a person and naming where a picture was taken are the
 		// library's upkeep. Off by default so a surface that only shows
 		// photographs gets no control it would be refused for pressing, and so a
@@ -92,6 +94,10 @@
 		/** what the surface itself does with the picture shown, beside the
 		 *  package's own controls */
 		actions?: Snippet<[Photo]>;
+		/** a recording playing on another screen shows its still here */
+		still?: boolean;
+		/** the recording being played, for a surface whose keys steer it */
+		video?: HTMLVideoElement | null;
 	} = $props();
 
 	/** A place is typed for the day, not for the photograph: a trip is not entered
@@ -391,17 +397,24 @@
 			     address instead, and rebuilds what its screen cannot open. The still it opens on is the
 			     frame the shelf shows, a second into the recording: a phone
 			     spends the first moment opening its lens. -->
-			{#key photo.id}
-				<!-- svelte-ignore a11y_media_has_caption -->
-				<video
-					src={plays(photo.id)}
-					poster={shows(photo.id, photo.turn)}
-					controls
-					playsinline
-					autoplay
-					preload="metadata"
-				></video>
-			{/key}
+			{#if still}
+				<div class="frame" style:aspect-ratio={photo.w && photo.h ? `${photo.w}/${photo.h}` : undefined}>
+					<img src={shows(photo.id, photo.turn)} alt="" decoding="async" />
+				</div>
+			{:else}
+				{#key photo.id}
+					<!-- svelte-ignore a11y_media_has_caption -->
+					<video
+						bind:this={video}
+						src={plays(photo.id)}
+						poster={shows(photo.id, photo.turn)}
+						controls
+						playsinline
+						autoplay
+						preload="metadata"
+					></video>
+				{/key}
+			{/if}
 		{:else if photo.ready}
 			{#key `${photo.id}:${photo.turn}`}
 				<!-- The frame is given the picture's own shape, so a box drawn at a

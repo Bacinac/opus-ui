@@ -31,6 +31,7 @@
 		tile = 156,
 		rail: side = 'end',
 		plays,
+		still = false,
 		chosen,
 		choosable = () => true,
 		actions,
@@ -60,6 +61,8 @@
 		rail?: 'start' | 'end';
 		/** where a recording plays from, handed on to the viewer */
 		plays?: (id: string) => string;
+		/** a recording playing on another screen shows its still, handed on to the viewer */
+		still?: boolean;
 		/** Given while photographs are being picked out of the shelf: a press
 		 *  then adds a photograph to this set or takes it out, instead of
 		 *  opening it. */
@@ -665,6 +668,7 @@
 			hasNext={open !== null && open + 1 < total}
 			neighbours={nearby}
 			{plays}
+			{still}
 			{actions}
 			onclose={close}
 			onprev={() => step(-1)}

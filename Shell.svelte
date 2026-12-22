@@ -227,6 +227,7 @@
 		color: var(--text);
 		font: inherit;
 		font-size: var(--fs-m);
+		min-height: var(--tap);
 		cursor: pointer;
 		white-space: nowrap;
 	}
@@ -243,7 +244,10 @@
 		border-radius: 8px;
 	}
 	.modules a {
-		padding: 0.25rem 0.55rem;
+		display: flex;
+		align-items: center;
+		min-height: var(--tap);
+		padding: 0 0.55rem;
 		border-radius: 6px;
 		color: var(--muted);
 		font-size: var(--fs-s);

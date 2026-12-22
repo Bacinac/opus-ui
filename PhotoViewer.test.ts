@@ -30,6 +30,19 @@ test('closing the viewer gives the page its scroll back', async () => {
 	expect(document.body.style.overflow).toBe('');
 });
 
+test.each([true, false])('a recording playing on another screen shows its still here (still %s)', (still) => {
+	document.body.innerHTML = '<main></main>';
+	flushSync(() => {
+		viewer = mount(PhotoViewer, { target: document.querySelector('main')!, props: {
+			photo: { id: 'ab12', kind: 'video', taken_at: null, dated: '', w: 1280, h: 720,
+				hash: null, ready: true, undecodable: false, turn: 0 },
+			about: false, onclose: vi.fn(), still
+		} });
+	});
+	expect(Boolean(document.querySelector('.stage video'))).toBe(!still);
+	expect(Boolean(document.querySelector('.stage .frame img'))).toBe(still);
+});
+
 test('focus stays in the viewer, every D-pad action is reachable, and closing restores the grid', async () => {
 	document.body.innerHTML = '<button id="behind">Grid tile</button><main></main>';
 	const behind = document.querySelector<HTMLButtonElement>('#behind')!;
