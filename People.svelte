@@ -369,6 +369,7 @@
 		align-items: baseline;
 		gap: 0.55rem;
 		width: 100%;
+		min-height: var(--tap);
 		padding: 0.6rem 0.75rem;
 		border: 0;
 		background: none;

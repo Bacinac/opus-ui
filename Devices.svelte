@@ -229,6 +229,7 @@
 		align-items: center;
 		gap: 0.75rem;
 		width: 100%;
+		min-height: var(--tap);
 		padding: 0.55rem 0.75rem;
 		border: 0;
 		background: none;

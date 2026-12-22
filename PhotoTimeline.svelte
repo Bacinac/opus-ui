@@ -849,6 +849,7 @@
 		grid-template-columns: 1fr auto;
 		align-items: center;
 		gap: 0.4rem;
+		min-height: var(--tap);
 		padding: 0.2rem 0.35rem;
 		border: 0;
 		background: none;
@@ -866,6 +867,7 @@
 	.mon {
 		flex: none;
 		text-align: right;
+		min-height: var(--tap);
 		padding: 0.12rem 0.35rem 0.12rem 0.6rem;
 		border: 0;
 		background: none;
